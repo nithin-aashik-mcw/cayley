@@ -20,6 +20,9 @@ IGNORED_PATTERNS=(
 REGEX=$(printf "|(%s)" "${IGNORED_PATTERNS[@]}")
 REGEX=${REGEX:1}
 
+# Silence C compiler warnings from cgo dependencies (e.g. go-sqlite3); they are not vet findings
+export CGO_CFLAGS="${CGO_CFLAGS:--O2 -g} -w"
+
 # Execute go vet on all the files and filter output by the regualr expression
 output=$( (go vet ./... 2>&1 | grep -Ev "$REGEX") | tee /dev/fd/2);
 if [ -z "$output" ]
