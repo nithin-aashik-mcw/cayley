@@ -100,7 +100,7 @@ jobs:
         if: "!startsWith(github.ref, 'refs/tags/v')"
         with:
           version: latest
-          args: release --snapshot --clean
+          args: release --snapshot --clean --skip=snapcraft
 
       - name: Upload snapshot
         uses: actions/upload-artifact@v4
